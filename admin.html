@@ -284,7 +284,7 @@
 
   <section data-screen-label="Admin · Announcement" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-announce" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Announcement bar<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chAnnounce }}"></span><a href="index.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-announce" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Announcement bar<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chAnnounce }}"></span><a href="/" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:#56618A;cursor:pointer;margin:.7rem 0 1rem">
       <input type="checkbox" checked="{{ annShow }}" sc-camel-on-change="{{ toggleAnnShow }}" style="width:auto;accent-color:#1D2647">Show on the home page
     </label>
@@ -309,7 +309,7 @@
 
   <section data-screen-label="Admin · Calendar" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-calendar" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Studio calendar<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chCalendar }}"></span><a href="portal.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-calendar" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Studio calendar<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chCalendar }}"></span><a href="/portal-limited" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:#56618A;margin:.7rem 0 1.1rem">Season
       <input type="text" value="{{ season }}" sc-camel-on-change="{{ setSeason }}" style="width:110px">
     </label>
@@ -356,7 +356,7 @@
 
   <section data-screen-label="Admin · Class schedule" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-schedule" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Weekly class schedule<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chSchedule }}"></span><a href="classes.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-schedule" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Weekly class schedule<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chSchedule }}"></span><a href="/classes" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <p style="color:#56618A;font-size:.88rem;line-height:1.5;margin-bottom:1rem">The times listed under each style on the Classes page. Click a style to open it.</p>
     <div style="display:flex;flex-direction:column;gap:.6rem">
       <sc-for list="{{ styles }}" as="st" hint-placeholder-count="0">
@@ -406,7 +406,7 @@
 
   <section data-screen-label="Admin · Gallery" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-gallery" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Gallery photos<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chGallery }}"></span><a href="gallery.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-gallery" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Gallery photos<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chGallery }}"></span><a href="/gallery" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <p style="color:#56618A;font-size:.88rem;line-height:1.5;margin-bottom:1rem">This is the whole Gallery page \u2014 add, remove, reorder, or recategorize any photo. Big phone photos are shrunk automatically.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem">
       <sc-for list="{{ galPhotos }}" as="gp" hint-placeholder-count="0">
@@ -438,7 +438,7 @@
 
   <section data-screen-label="Admin · Summer flyers" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-flyers" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Summer camp flyers<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chFlyers }}"></span><a href="summer.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-flyers" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Summer camp flyers<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chFlyers }}"></span><a href="/summer" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 .3rem">
       <button sc-camel-on-click="{{ sortFlyers }}" style="border:1px solid rgba(29,38,71,.25);background:none;color:#1D2647;border-radius:999px;padding:.3rem .9rem;font-size:.75rem;cursor:pointer">Sort by date</button>
       <button sc-camel-on-click="{{ resetFlyers }}" style="border:1px solid rgba(29,38,71,.25);background:none;color:#56618A;border-radius:999px;padding:.3rem .9rem;font-size:.75rem;cursor:pointer">Restore original flyers</button>
@@ -489,7 +489,7 @@
 
   <section data-screen-label="Admin · Testimonials" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-quotes" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Parent testimonials<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chQuotes }}"></span><a href="index.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-quotes" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Parent testimonials<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chQuotes }}"></span><a href="/" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <p style="color:#56618A;font-size:.88rem;line-height:1.5;margin-bottom:1rem">The “What parents tell us” quotes on the home page. Use real quotes (with permission) — three look best.</p>
     <div style="display:flex;flex-direction:column;gap:.7rem">
       <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="0">
@@ -508,7 +508,7 @@
 
   <section data-screen-label="Admin · Nutcracker" style="background:#FBFAF7;border:1px solid rgba(29,38,71,.12);border-radius:14px;padding:1.6rem 1.8rem;margin-bottom:1.4rem">
     <details>
-    <summary id="sec-nut" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Nutcracker tickets<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chNut }}"></span><a href="nutcracker.html" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
+    <summary id="sec-nut" style="cursor:pointer;font-family:'Bodoni Moda',serif;font-size:1.3rem;color:#1D2647;padding:.15rem 0;display:flex;align-items:center;gap:.6rem"><span style="font-size:.75em">▸</span>Nutcracker tickets<span title="Unpublished changes" style="width:9px;height:9px;border-radius:50%;background:#C9A227;display:{{ chNut }}"></span><a href="/nutcracker" target="_blank" sc-camel-on-click="{{ stopClick }}" style="margin-left:auto;font-family:'Jost',sans-serif;font-weight:500;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#56618A;text-decoration:none;white-space:nowrap">View live page ↗</a></summary>
     <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:#56618A;cursor:pointer;margin:.7rem 0 1rem">
       <input type="checkbox" checked="{{ nutShow }}" sc-camel-on-change="{{ toggleNutShow }}" style="width:auto;accent-color:#1D2647">Show on the Nutcracker page
     </label>
@@ -586,7 +586,7 @@
 </sc-if>
 
 </main>
-<footer style="text-align:center;padding:1.4rem;font-size:.75rem;color:#56618A">This page is for studio staff. Families: <a href="index.html">barbarasdancestudio.com</a></footer>
+<footer style="text-align:center;padding:1.4rem;font-size:.75rem;color:#56618A">This page is for studio staff. Families: <a href="/">barbarasdancestudio.com</a></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
