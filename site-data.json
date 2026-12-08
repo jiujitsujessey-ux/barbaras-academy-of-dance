@@ -217,10 +217,6 @@
         {
           "when": "Thu · 6:30–7:15",
           "what": "Combo · Ballet/Tap · ages 3–5½"
-        },
-        {
-          "when": "Sat · 10:15–11:30",
-          "what": "Trio · Ballet/Tap/Jazz · ages 5½–9"
         }
       ]
     },
@@ -268,6 +264,10 @@
         {
           "when": "Wed · 8:15–8:45",
           "what": "Adult tap"
+        },
+        {
+          "when": "Thu · 7:30–8:00",
+          "what": "Intermediate tap technique · ages 11–15"
         }
       ]
     },
@@ -344,14 +344,6 @@
         {
           "when": "Wed · 6:15–7:00",
           "what": "Beginner · ages 5½–9"
-        },
-        {
-          "when": "Thu · 7:30–8:00",
-          "what": "Continuing · ages 7–11"
-        },
-        {
-          "when": "Sat · 11:30–12:15",
-          "what": "Ages 6–10"
         }
       ]
     }
@@ -374,6 +366,7 @@
     ],
     [
       "Ages 9–12",
+      "11–15",
       "13–18",
       "Adult"
     ],
@@ -400,8 +393,7 @@
     ],
     [
       "Beginner · 5½–9",
-      "6–10",
-      "7–11"
+      "Continuing · 7–11"
     ]
   ],
   "gallery": [
@@ -656,7 +648,7 @@
     "classes.desc3": "Rhythm, musicality, and fast feet, from first shuffles to intricate combinations. The class you hear from the lobby.",
     "classes.desc4": "Energy, precision, and performance style: leaps, turns, and the showmanship that carries straight onto the competition stage.",
     "classes.desc5": "Where ballet technique meets storytelling: expressive, flowing movement set to the music your dancer already loves.",
-    "classes.desc6": "Modern movement, floor work, and improvisation layered over classical training. Taught within our Saturday Trio and throughout company choreography.",
+    "classes.desc6": "Modern movement, floor work, and improvisation layered over classical training. Taught within our Trio classes and throughout company choreography.",
     "classes.desc7": "Grooves, isolations, and full-out choreography. It's the style with a class for nearly every age, including one just for the boys.",
     "classes.desc8": "Tumbling, flexibility, and controlled strength, from cartwheels to walkovers and beyond, taught safely and step by step.",
     "summer.sub": "Keep dancing all summer long, from princess camps for the littlest dancers to technique intensives for company kids. Tap any flyer for the full details, then register through the portal.",
