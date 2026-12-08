@@ -1401,6 +1401,9 @@
                   <sc-if value="{{ r.address }}" hint-placeholder-val="{{ false }}">
                     <div><p style="font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A93B5">Address</p><p style="font-size:.84rem;color:#2A3354">{{ r.address }}</p></div>
                   </sc-if>
+                  <sc-if value="{{ r.healthText }}" hint-placeholder-val="{{ false }}">
+                    <div style="grid-column:1/-1"><p style="font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#B0413E">Health &amp; emergency (staff only)</p><p style="font-size:.8rem;color:#2A3354;white-space:pre-line">{{ r.healthText }}</p></div>
+                  </sc-if>
                   <sc-if value="{{ r.hasDetails }}" hint-placeholder-val="{{ false }}">
                     <div><p style="font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A93B5">Dancers</p><p style="font-size:.84rem;color:#2A3354">{{ r.dancerDetails }}</p></div>
                   </sc-if>
@@ -2052,6 +2055,10 @@
             <label style="display:block;margin-bottom:.8rem">
               <span style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#56618A;margin-bottom:.3rem">Parent / guardian</span>
               <input value="{{ feParent }}" sc-camel-on-change="{{ feSetParent }}" style="width:100%;border:1px solid rgba(29,38,71,.18);border-radius:8px;padding:.55rem .8rem;font-family:'Jost',sans-serif;font-size:.88rem">
+            </label>
+            <label style="display:block;margin-bottom:.8rem">
+              <span style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#56618A;margin-bottom:.3rem">Phone</span>
+              <input type="tel" value="{{ fePhone }}" sc-camel-on-change="{{ feSetPhone }}" placeholder="(248) 555-0123" style="width:100%;border:1px solid rgba(29,38,71,.18);border-radius:8px;padding:.55rem .8rem;font-family:'Jost',sans-serif;font-size:.88rem">
             </label>
             <label style="display:block;margin-bottom:.8rem">
               <span style="display:block;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#56618A;margin-bottom:.3rem">Dancer name(s) — separate with commas</span>
@@ -3095,7 +3102,7 @@ class Component extends DCLogic {
   }
   // ===== Jackrabbit balance import (Family Balance Summary report) =====
   async loadBalances() {
-    try { const { data } = await this.sb.from('bh_settings').select('value').eq('key', 'jr_balances').maybeSingle(); if (data && data.value) this.setState({ balRec: data.value }); } catch (e) {}
+    try { const { data } = await this.sb.from('bh_private').select('value').eq('key', 'jr_balances').maybeSingle(); if (data && data.value) this.setState({ balRec: data.value }); } catch (e) {}
   }
   _balFor(m) {
     const rec = this.state.balRec; if (!rec || !rec.byEmail) return 0;
@@ -3128,7 +3135,7 @@ class Component extends DCLogic {
     const asOf = new Date().toISOString().slice(0, 10);
     if (!window.confirm('Family Balance Summary: ready to apply:\n\n' + n + ' families in the report\n' + owing + ' owe a balance ($' + total.toFixed(2) + ' total)\n' + matched + ' matched to portal families by email\n\nBalances show on the roster (replacing any earlier import) until your next import. Apply?')) return;
     const rec = { asOf, byEmail };
-    try { const { error } = await this.sb.from('bh_settings').upsert({ key: 'jr_balances', value: rec }); if (error) { window.alert('Couldn\u2019t save: ' + error.message); return; } } catch (e) { window.alert('Couldn\u2019t save: check your connection and try again.'); return; }
+    try { const { error } = await this.sb.from('bh_private').upsert({ key: 'jr_balances', value: rec }); if (error) { window.alert('Couldn\u2019t save: ' + error.message); return; } } catch (e) { window.alert('Couldn\u2019t save: check your connection and try again.'); return; }
     this.setState({ balRec: rec });
     window.alert('Done: balances are on the roster (as of ' + asOf + ').');
   }
@@ -6021,6 +6028,8 @@ class Component extends DCLogic {
       feEmail: (s.famEdit && s.famEdit.email) || '',
       feParent: (s.famEdit && s.famEdit.parent) || '',
       feSetParent: e => this.setState(st => ({ famEdit: Object.assign({}, st.famEdit, { parent: e.target.value }) })),
+      fePhone: (s.famEdit && s.famEdit.phone) || '',
+      feSetPhone: e => this.setState(st => ({ famEdit: Object.assign({}, st.famEdit, { phone: e.target.value }) })),
       feDancers: (s.famEdit && s.famEdit.dancers) || '',
       feSetDancers: e => this.setState(st => ({ famEdit: Object.assign({}, st.famEdit, { dancers: e.target.value }) })),
       feInfoRows: s.famEdit ? ((s.famEdit.dancers || '').split(/\s*(?:,|&|\band\b)\s*/i).map(x => x.trim()).filter(Boolean)).map(dn => {
@@ -6042,7 +6051,7 @@ class Component extends DCLogic {
         const names = (fe.dancers || '').split(/\s*(?:,|&|\band\b)\s*/i).map(x => x.trim()).filter(Boolean);
         const info = {};
         names.forEach(dn => { const i = (fe.info || {})[dn]; if (i && (i.dob || i.exp)) info[dn] = { dob: i.dob || '', exp: i.exp || '' }; });
-        await this.sb.from('bh_members').update({ parent_name: (fe.parent || '').trim(), dancer_name: names.join(', '), dancer_info: info }).eq('id', fe.id);
+        await this.sb.from('bh_members').update({ parent_name: (fe.parent || '').trim(), phone: (fe.phone || '').trim() || null, dancer_name: names.join(', '), dancer_info: info }).eq('id', fe.id);
         this.set({ famEdit: null });
         this.loadMembers();
       },
@@ -6255,15 +6264,16 @@ class Component extends DCLogic {
             this.loadRegs();
           } })),
         parentName: m.parent_name || '(no name)', dancerName: m.dancer_name || '\u2014', email: m.email || '',
-        phone: (() => {
+        phone: (m.phone || '').trim() || (() => {
           const reg = (s.regs || []).find(r0 => this._famEmails(m).includes((r0.email || '').trim().toLowerCase()) && (r0.phone || '').trim());
           return reg ? reg.phone.trim() : '';
         })(),
-        address: (() => {
+        address: (m.address || '').trim() || (() => {
           const reg = (s.regs || []).find(r0 => this._famEmails(m).includes((r0.email || '').trim().toLowerCase()) && (r0.address || '').trim());
           return reg ? reg.address.trim() : '';
         })(),
-        editFamily: () => this.set({ famEdit: { id: m.id, email: m.email || '', parent: m.parent_name || '', dancers: m.dancer_name || '', info: Object.assign({}, m.dancer_info || {}) } }),
+        healthText: Object.entries(m.health || {}).map(([dn, h]) => dn + ': ' + [h.allergies && ('Allergies: ' + h.allergies), h.medications && ('Medications: ' + h.medications), h.needs && ('Needs: ' + h.needs), h.doctor && ('Doctor: ' + h.doctor), h.emergency && ('Emergency: ' + String(h.emergency).replace(/\s*\n\s*/g, ', '))].filter(Boolean).join(' \u00B7 ')).join('\n'),
+        editFamily: () => this.set({ famEdit: { id: m.id, email: m.email || '', parent: m.parent_name || '', phone: m.phone || '', dancers: m.dancer_name || '', info: Object.assign({}, m.dancer_info || {}) } }),
         mergeFamily: () => this.mergeFamily(m),
         linkFamily: () => this.linkFamily(m),
         linkLabel: (Array.isArray(m.linked_emails) && m.linked_emails.length) ? 'Co-parent \u2713' : 'Co-parent\u2026',
