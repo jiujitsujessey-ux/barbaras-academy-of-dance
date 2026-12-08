@@ -211,20 +211,16 @@
           "what": "Combo · Ballet/Tap · ages 3–5½"
         },
         {
-          "when": "Sat · 9:30–10:15",
-          "what": "Combo · Ballet/Jazz · ages 3–5½"
+          "when": "Thu · 5:00–6:00",
+          "what": "Ballet/Tap · Continuing · ages 7–11"
+        },
+        {
+          "when": "Thu · 6:30–7:15",
+          "what": "Combo · Ballet/Tap · ages 3–5½"
         },
         {
           "when": "Sat · 10:15–11:30",
           "what": "Trio · Ballet/Tap/Jazz · ages 5½–9"
-        },
-        {
-          "when": "Thu · 1:30–2:15",
-          "what": "Combo · Ballet/Tap · ages 3–5½"
-        },
-        {
-          "when": "Thu · 5:00–6:00",
-          "what": "Ballet/Tap · Continuing · ages 7–11"
         }
       ]
     },
@@ -240,7 +236,7 @@
           "what": "Continuing · ages 9–12"
         },
         {
-          "when": "Wed · 8:15–9:00",
+          "when": "Wed · 8:45–9:30",
           "what": "Adult ballet"
         }
       ]
@@ -270,7 +266,7 @@
           "what": "Continuing · ages 9–12"
         },
         {
-          "when": "Wed · 9:00–9:30",
+          "when": "Wed · 8:15–8:45",
           "what": "Adult tap"
         }
       ]
@@ -306,10 +302,6 @@
         {
           "when": "Wed · 6:00–6:45",
           "what": "Intermediate · ages 13–18"
-        },
-        {
-          "when": "Thu · 6:30–7:00",
-          "what": "Continuing · ages 7–11"
         }
       ]
     },
@@ -325,6 +317,10 @@
           "what": "Hip-Hop Kidz · ages 6–10"
         },
         {
+          "when": "Tue · 6:15–6:45",
+          "what": "Boys Hip-Hop · ages 6–11"
+        },
+        {
           "when": "Tue · 7:00–7:30",
           "what": "Continuing · ages 9–12"
         },
@@ -335,18 +331,6 @@
         {
           "when": "Wed · 9:30–10:00",
           "what": "Adult hip-hop"
-        },
-        {
-          "when": "Tue · 6:15–6:45",
-          "what": "Boys Hip-Hop · ages 6–11"
-        },
-        {
-          "when": "Thu · 7:00–7:30",
-          "what": "Ages 7–11"
-        },
-        {
-          "when": "Sat · 11:30–12:00",
-          "what": "Ages 6–10"
         }
       ]
     },
@@ -354,24 +338,20 @@
       "name": "Acro",
       "rows": [
         {
-          "when": "Wed · 6:15–7:00",
-          "what": "Beginner · ages 5½–9"
+          "when": "Mon · 6:00–6:45",
+          "what": "Continuing · ages 7–11"
         },
         {
-          "when": "Thu · 2:15–2:45",
-          "what": "Beginner · ages 3½–6"
+          "when": "Wed · 6:15–7:00",
+          "what": "Beginner · ages 5½–9"
         },
         {
           "when": "Thu · 7:30–8:00",
           "what": "Continuing · ages 7–11"
         },
         {
-          "when": "Sat · 12:00–12:45",
+          "when": "Sat · 11:30–12:15",
           "what": "Ages 6–10"
-        },
-        {
-          "when": "Mon · 6:00–6:45",
-          "what": "Continuing · ages 7–11"
         }
       ]
     }
@@ -404,7 +384,6 @@
     ],
     [
       "Beginner · 6–10",
-      "7–11",
       "9–12",
       "13–18"
     ],
@@ -415,14 +394,12 @@
     [
       "Kidz · 6–10",
       "Boys · 6–11",
-      "7–11",
       "9–12",
       "13–18",
       "Adult"
     ],
     [
-      "Beginner · 3½–6",
-      "5½–9",
+      "Beginner · 5½–9",
       "6–10",
       "7–11"
     ]
