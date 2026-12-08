@@ -735,4 +735,46 @@
 </x-dc>
 
 
+<div id="bad-thanks" role="dialog" aria-modal="true" aria-labelledby="bad-thanks-h" hidden>
+  <div class="bt-card">
+    <button type="button" class="bt-x" aria-label="Close">&times;</button>
+    <p class="bt-script">Thank you</p>
+    <h2 id="bad-thanks-h">for a beautiful fall season.</h2>
+    <p>To our dance families, our Hillside dancers, and everyone who cheered us on at Light Up the Grand: thank you. Watching your dancers grow every week is the best gift we could ask for.</p>
+    <p class="bt-sign">Happy holidays from Miss BeBe &amp; the Barbara&rsquo;s Academy faculty</p>
+    <p class="bt-note">Holiday break: December 21 to January 3. Classes start again January 4.</p>
+    <div class="bt-btns">
+      <a class="bt-go" href="/classes#schedule">Dance with us in January</a>
+      <button type="button" class="bt-close">Close</button>
+    </div>
+  </div>
+</div>
+<style>
+#bad-thanks{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(29,38,71,.45);opacity:0;transition:opacity .35s}
+#bad-thanks[hidden]{display:none}
+#bad-thanks.on{opacity:1}
+#bad-thanks .bt-card{position:relative;max-width:440px;width:100%;background:#FBFAF7;border-radius:16px;padding:2.2rem 1.8rem 1.6rem;text-align:center;box-shadow:0 20px 60px rgba(29,38,71,.25);border-top:4px solid #B98C83;font-family:'Jost',sans-serif;color:#1D2647;max-height:calc(100vh - 32px);overflow:auto}
+#bad-thanks .bt-script{font-family:'Sacramento',cursive;font-size:3rem;line-height:1;color:#B98C83;margin:0}
+#bad-thanks h2{font-family:'Bodoni Moda',serif;font-weight:500;font-size:1.45rem;margin:.3rem 0 1rem}
+#bad-thanks p{font-size:.95rem;line-height:1.6;margin:0 0 .8rem;color:#2A3354}
+#bad-thanks .bt-sign{font-style:italic;color:#56618A}
+#bad-thanks .bt-note{font-size:.82rem;background:#F5E7E3;border-radius:8px;padding:.55rem .8rem;color:#1D2647}
+#bad-thanks .bt-btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.1rem}
+#bad-thanks .bt-go{background:#1D2647;color:#fff;text-decoration:none;border-radius:999px;padding:.7rem 1.3rem;font-size:.85rem;letter-spacing:.06em}
+#bad-thanks .bt-close{background:none;border:1px solid rgba(29,38,71,.25);border-radius:999px;padding:.7rem 1.3rem;font:inherit;font-size:.85rem;color:#1D2647;cursor:pointer}
+#bad-thanks .bt-x{position:absolute;top:.5rem;right:.7rem;background:none;border:0;font-size:1.6rem;line-height:1;color:#56618A;cursor:pointer}
+</style>
+<script>
+(function(){
+  var KEY='bad-thanks-2026', END=new Date('2027-01-04T00:00:00');
+  if (new Date() >= END) return;
+  try { if (localStorage.getItem(KEY)) return; } catch(e) {}
+  var el=document.getElementById('bad-thanks'); if(!el) return;
+  function close(){ el.classList.remove('on'); setTimeout(function(){ el.hidden=true; },350); try{ localStorage.setItem(KEY,'1'); }catch(e){} document.removeEventListener('keydown',esc); }
+  function esc(e){ if(e.key==='Escape') close(); }
+  setTimeout(function(){ el.hidden=false; requestAnimationFrame(function(){ el.classList.add('on'); }); document.addEventListener('keydown',esc); el.querySelector('.bt-go').focus({preventScroll:true}); }, 3500);
+  el.addEventListener('click',function(e){ if(e.target===el||e.target.closest('.bt-x,.bt-close')) close(); });
+  el.querySelector('.bt-go').addEventListener('click',function(){ try{ localStorage.setItem(KEY,'1'); }catch(e){} });
+})();
+</script>
 </body></html>
